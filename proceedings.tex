@@ -1,0 +1,140 @@
+% -*- mode: LaTeX; TeX-PDF-mode: t; -*-
+\pdfoutput=1
+\documentclass[a4paper, twoside, openany]{book}
+
+\usepackage[svgnames]{xcolor} % Required for colour specification
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xspace}
+\usepackage[bottom=1in, top=1in, left=32mm, right=38mm]{geometry}
+
+
+\usepackage{fancyhdr}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{1pt}
+\lfoot{\href{https://termination-portal.org/wiki/WST2026}{WST 2026}}
+\rfoot{\thepage}
+
+
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+\makeatletter
+\let\latexl@section\l@section
+\def\l@section#1#2{\begingroup\let\numberline\@gobble\latexl@section{#1}{#2}\endgroup}
+
+\let\latexl@chapter\l@chapter
+\def\l@chapter#1#2{\begingroup\let\numberline\@gobble\latexl@chapter{#1}{#2}\endgroup}
+\makeatother
+
+
+\newcommand{\paper}[4]{%
+\includepdf[pages=-, pagecommand={},addtotoc={1, chapter, 1, {#4\\\protect\emph{#3}}, paper:#1}]{#2}%
+%\cleardoublepage
+}
+
+\newcommand{\crule}[3][black]{\textcolor{#1}{\rule{#2}{#3}}}
+\definecolor[named]{lipicsYellow}{rgb}{0.99,0.78,0.07}
+\newcommand{\chbox}[0]{\crule[lipicsYellow]{0.65cm}{0.65cm}}
+\newcommand{\secbox}[0]{\crule[lipicsYellow]{0.3cm}{0.3cm}}
+     
+\renewcommand{\contentsname}{\chbox\xspace Contents}
+
+
+\begin{document}
+
+
+\frontmatter
+
+\pagestyle{empty}
+
+\input{title}
+\cleardoublepage
+
+\pagestyle{plain}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+
+%\addtocontents{toc}{\vspace{-0.5cm}}
+
+
+\input{preface}
+%\cleardoublepage
+
+\input{organization}
+%\cleardoublepage
+
+\newpage
+%\cleardoublepage
+
+
+%% to include hyperlinks correctly (from papers pdfs), you should run
+%% the following fist on the papers directoy
+%%
+%%  java -cp /Users/genaim/tmp/pdfbox/PDFBox-0.7.3/lib/PDFBox-0.7.3.jar:/usr/local/texlive/2020/texmf-dist/scripts/pax/pax.jar pax.PDFAnnotExtractor *.pdf
+%%
+%%  see https://ctan.org/tex-archive/macros/latex/contrib/pax for
+%%  information on how to to PDFBox-0.7.3.jar
+
+
+\mainmatter
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\addtocontents{toc}{\vspace{0.5cm}}
+\addtocontents{toc}{\textbf{\large Regular Papers}\par}
+
+\newcommand\arXiv[3]{%
+\addtocontents{toc}{\vspace{0.5cm}}
+\addtocontents{toc}{{#2\\\emph{\mbox{}\hspace{1em} #3}}\protect\cftdotfill{\cftdotsep}\href{https://doi.org/10.48550/arXiv.#1}{arXiv:#1}\par}
+}
+
+\arXiv{2607.00521}
+{Semantic Labelling in Practice}
+{Dieter Hofbauer, Johannes Waldmann}
+
+\arXiv{2604.20754}
+{Termination of Innermost-Terminating Right-Linear Overlay Term Rewrite Systems}
+{Naoki Nishida}
+
+\arXiv{2605.29393}
+{Unifying Semantic Path Order and Weighted Path Order}
+{Teppei Saito, Nao Hirokawa}
+
+\arXiv{2606.30127}
+{Beyond Absolute Positiveness for Universally Quantified Non-Linear Polynomial Constraints}
+{Carsten Fuhs}
+
+\arXiv{2606.18977}
+{PaSTTeL: Parallel analysiS framework for Termination and non-Termination of Lasso programs}
+{Anissa Kheireddine, Souheib Baarir, Hugo De Sa Pereira Pinto}
+
+\arXiv{2605.15094}
+{Loop Termination and Generalized Collatz Sequences}
+{Mishel Carelli}
+
+\arXiv{2606.25448}
+{Towards an HRS Category in TermCOMP}
+{Johannes Niederhauser, Aart Middeldorp}
+
+\arXiv{2606.23573}
+{An Infinitary Lambda Calculus with Global Trace Condition}
+{Stefano Berardi, Ugo de' Liguoro, Daisuke Kimura,\\Daniel Osorio-Valencia}
+
+\arXiv{2606.17693}
+{Verifying LTL for Infinite State Systems via Termination Analysis}
+{Nils Lommen, Moritz Leven Rosarius, Jürgen Giesl}
+
+\arXiv{2606.23516}
+{Towards an Automated Reasoning Tool for Complexity Analysis of Automated Reasoners}
+{Louis Rustenholz, Manuel V. Hermenegildo, Pedro Lopez-Garcia, Alessio Mansutti,\\Félix Ridoux, Niki Vazou}
+
+\tableofcontents
+
+\end{document}
+
